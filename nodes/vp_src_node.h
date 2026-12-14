@@ -11,18 +11,18 @@ namespace vp_nodes {
     class vp_src_node: public vp_node, public vp_stream_info_hookable {
     private:
         /* data */
-    
+
     protected:
         // force re-implemetation in child class
         virtual void handle_run() override;
         // force ignored in child class
-        virtual std::shared_ptr<vp_objects::vp_meta> handle_frame_meta(std::shared_ptr<vp_objects::vp_frame_meta> meta) override; 
+        virtual std::shared_ptr<vp_objects::vp_meta> handle_frame_meta(std::shared_ptr<vp_objects::vp_frame_meta> meta) override;
         // force ignored in child class
         virtual std::shared_ptr<vp_objects::vp_meta> handle_control_meta(std::shared_ptr<vp_objects::vp_control_meta> meta) override;
 
         // protected as it can't be instanstiated directly.
-        vp_src_node(std::string node_name, 
-                    int channel_index, 
+        vp_src_node(std::string node_name,
+                    int channel_index,
                     float resize_ratio = 1.0);
 
         // basic stream info
@@ -65,6 +65,8 @@ namespace vp_nodes {
         int get_original_fps() const;
         int get_original_width() const;
         int get_original_height() const;
+
+        bool is_running() { return gate.is_open(); }
     };
-    
+
 }
